@@ -1,6 +1,9 @@
 # AIR3solana.xyz — Product Site
 
-Static product website for **AIR3**, the execution-native AI trading agent on Solana by **AIRewardrop**.
+Static product website for **AIR3**, AIRewardrop’s trading agent on Solana. The site hosts the [user manual](site/manual/index.html), [risk disclosure](site/legal/risk.html) and [performance sources](site/proof/index.html). The linked applications handle wallet actions.
+
+To reproduce the published files, follow the [production build](#production-build) and verify the [SHA-256 manifest](production.sha256). The checksums cover the static files. Values fetched from AIRdApp can change between visits.
+
 Rebuilt July 2026 with the mission-control design language of the AIRTrading season reports
 (red HUD frame, blue glowing panels, mono data readouts, starfield backdrop) and live vault
 telemetry pulled from the AIRdApp backend.
@@ -52,10 +55,7 @@ backend the dApp uses (per `AIRTRACK_AIRTRADING_DATA_SOURCES.md`):
   season stats, buyback routed, cutoff timestamp (one coherent snapshot)
 - `GET https://airdapp.airewardrop.xyz/api/reports` → AIRTrack all-time totals and realized PnL
 
-Behaviour: refresh on page visit with a 5-minute `localStorage` cache; on API failure the
-last valid snapshot keeps being served (never zeros); the "Season Ends In" countdown ticks
-client-side from `cutoffAt`. Elements are bound via `data-live="key"` attributes on the
-Home, AIRTrading, AIRTrack and Manual pages.
+The [browser client](site/assets/js/livedata.js) reuses a snapshot for five minutes. If a refresh fails, the last available figures may be older. The “Season Ends In” countdown runs locally from `cutoffAt`, so a moving clock alone cannot confirm a successful refresh. The Home, AIRTrading, AIRTrack and Manual pages bind values with `data-live="key"` attributes.
 
 ## Embeds
 
